@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nyra (@le_r951g) — Portfolio Roblox | Scripter Luau & Builder</title>
+  <meta name="description" content="Portfolio officiel de Nyra (Roblox: le_r951g | Discord: nyra.92) — Développeur Roblox spécialisé en Scripting Luau et Building / Map Design." />
+  <meta name="theme-color" content="#06070d" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Favicon inline SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23090b14'/%3E%3Crect x='14' y='14' width='36' height='36' rx='6' transform='rotate(14 32 32)' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Crect x='26' y='26' width='12' height='12' rx='2' transform='rotate(14 32 32)' fill='url(%23g)'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Effects -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#accueil" class="brand" aria-label="Nyra Accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="6" y="6" width="24" height="24" rx="5" transform="rotate(14 18 18)" stroke="url(#logoGrad)" stroke-width="2.6"/>
+            <rect x="14" y="14" width="8" height="8" rx="1.5" transform="rotate(14 18 18)" fill="url(#logoGrad)"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="4" y1="4" x2="32" y2="32">
+                <stop stop-color="#00f0ff"/>
+                <stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">NYRA</span>
+          <span class="brand-sub">@le_r951g</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navigation principale">
+        <a href="#competences" data-i18n="nav.skills">Spécialités</a>
+        <a href="#projets" data-i18n="nav.projects">Projets</a>
+        <a href="#luau-lab" data-i18n="nav.lab">Luau Lab</a>
+        <a href="#tarifs" data-i18n="nav.pricing">Tarifs</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Changer la langue">
+          <span class="lang-active" data-lang="fr">FR</span>
+          <span class="lang-sep">/</span>
+          <span data-lang="en">EN</span>
+        </button>
+
+        <button class="btn btn-sm btn-discord-nav" type="button" data-copy-discord>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          <span>nyra.92</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill" id="commission-pill">
+            <span class="status-dot"></span>
+            <span id="commission-pill-text" data-i18n="hero.statusOpen">Commissions Ouvertes — Disponible</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span data-i18n="hero.greeting">Salut, moi c'est</span>
+            <span class="gradient-text">Nyra</span>
+          </h1>
+
+          <div class="hero-roles">
+            <span class="role-tag role-cyan">
+              <span class="mono">&lt;/&gt;</span>
+              <span data-i18n="hero.roleScript">Scripter Luau</span>
+            </span>
+            <span class="role-tag role-violet">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+              <span data-i18n="hero.roleBuild">Builder &amp; Map Designer</span>
+            </span>
+          </div>
+
+          <p class="hero-desc" data-i18n="hero.desc">
+            Je conçois des <strong>maps immersives</strong> et des <strong>systèmes Luau optimisés</strong> sur Roblox Studio. De l'architecture d'un lobby à la logique serveur anti-exploit, je transforme tes idées en expériences fluides et mémorables.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projets" class="btn btn-primary">
+              <span data-i18n="hero.ctaProjects">Explorer mes projets</span>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+
+            <button class="btn btn-secondary" type="button" data-copy-discord>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+              </svg>
+              <span data-i18n="hero.ctaDiscord">Discord : nyra.92</span>
+            </button>
+
+            <a id="roblox-profile-link" href="https://www.roblox.com/search/users?keyword=le_r951g" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <span data-i18n="hero.ctaRoblox">Roblox : @le_r951g</span>
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Roblox Studio Card -->
+        <div class="hero-visual reveal">
+          <div class="studio-card" id="hero-tilt-card">
+            <div class="studio-card-header">
+              <div class="window-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="studio-title mono">Roblox Studio — NyraWorkspace.rbxl</span>
+              <span class="studio-badge mono">Luau</span>
+            </div>
+
+            <div class="studio-profile-bar">
+              <div class="avatar-ring">
+                <div class="avatar-inner">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <rect x="7" y="7" width="26" height="26" rx="5" transform="rotate(14 20 20)" fill="url(#avGrad)" opacity="0.22"/>
+                    <rect x="7" y="7" width="26" height="26" rx="5" transform="rotate(14 20 20)" stroke="url(#avGrad)" stroke-width="2.4"/>
+                    <rect x="16" y="16" width="8" height="8" rx="1.5" transform="rotate(14 20 20)" fill="#00f0ff"/>
+                    <defs>
+                      <linearGradient id="avGrad" x1="4" y1="4" x2="36" y2="36">
+                        <stop stop-color="#00f0ff"/>
+                        <stop offset="1" stop-color="#ec4899"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+                <span class="online-indicator"></span>
+              </div>
+
+              <div class="profile-meta">
+                <div class="profile-name">Nyra <span class="verified-chip mono">DEV</span></div>
+                <div class="profile-handles mono">Roblox: le_r951g • Discord: nyra.92</div>
+              </div>
+            </div>
+
+            <div class="studio-preview-code">
+              <div class="code-line"><span class="tok-comment">--!strict • Nyra Core Architecture</span></div>
+              <div class="code-line"><span class="tok-kw">local</span> <span class="tok-var">Nyra</span> <span class="tok-op">=</span> {</div>
+              <div class="code-line indent"><span class="tok-prop">Roblox</span> <span class="tok-op">=</span> <span class="tok-str">"le_r951g"</span>,</div>
+              <div class="code-line indent"><span class="tok-prop">Discord</span> <span class="tok-op">=</span> <span class="tok-str">"nyra.92"</span>,</div>
+              <div class="code-line indent"><span class="tok-prop">Roles</span> <span class="tok-op">=</span> { <span class="tok-str">"Scripter Luau"</span>, <span class="tok-str">"Builder / Map Designer"</span> },</div>
+              <div class="code-line indent"><span class="tok-prop">Focus</span> <span class="tok-op">=</span> { <span class="tok-str">"60 FPS"</span>, <span class="tok-str">"Anti-Exploit"</span>, <span class="tok-str">"Future Lighting"</span> },</div>
+              <div class="code-line indent"><span class="tok-prop">Commissions</span> <span class="tok-op">=</span> <span class="tok-bool">true</span>,</div>
+              <div class="code-line">}</div>
+              <div class="code-line"><span class="tok-kw">return</span> <span class="tok-var">Nyra</span><span class="cursor-blink">|</span></div>
+            </div>
+
+            <div class="studio-footer-pills">
+              <div class="mini-stat">
+                <span class="mini-stat-label">Explorer</span>
+                <span class="mini-stat-val cyan">ServerScriptService</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">Lighting</span>
+                <span class="mini-stat-val violet">Future • PBR</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">Perf</span>
+                <span class="mini-stat-val emerald">60 FPS Lock</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="container">
+        <div class="stats-grid reveal" id="stats-grid">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIALTIES / SKILLS SECTION -->
+    <section class="section" id="competences">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker mono" data-i18n="skills.kicker">// DOUBLE COMPÉTENCE</span>
+          <h2 class="section-title" data-i18n="skills.title">Code propre &amp; Maps immersives</h2>
+          <p class="section-subtitle" data-i18n="skills.subtitle">
+            Avoir un développeur qui maîtrise à la fois le Building et le Scripting Luau évite les frictions entre le design et le gameplay.
+          </p>
+        </div>
+
+        <div class="dual-skills-grid">
+          <!-- Scripting Card -->
+          <article class="skill-card skill-card-cyan reveal">
+            <div class="skill-card-glow"></div>
+            <div class="skill-header">
+              <div class="skill-icon icon-cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <span class="skill-tag mono">01 // PROGRAMMATION</span>
+                <h3 data-i18n="skills.scriptTitle">Scripting Luau</h3>
+              </div>
+            </div>
+
+            <p class="skill-intro" data-i18n="skills.scriptDesc">
+              Systèmes robustes, modulaires et pensés pour la performance multijoueur avec validation serveur stricte.
+            </p>
+
+            <ul class="skill-list">
+              <li data-i18n="skills.s1">Systèmes de combat, compétences, combos &amp; VFX répliqués</li>
+              <li data-i18n="skills.s2">DataStores sécurisés (ProfileService / Session Locking)</li>
+              <li data-i18n="skills.s3">Architecture OOP / Modulaire en Luau typé (<code>--!strict</code>)</li>
+              <li data-i18n="skills.s4">Boutiques, inventaires, quêtes, leaderboards &amp; UI animées</li>
+              <li data-i18n="skills.s5">Protection Anti-Exploit &amp; logique 100% Server-Authoritative</li>
+            </ul>
+          </article>
+
+          <!-- Building Card -->
+          <article class="skill-card skill-card-violet reveal">
+            <div class="skill-card-glow"></div>
+            <div class="skill-header">
+              <div class="skill-icon icon-violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <span class="skill-tag mono">02 // ENVIRONNEMENT 3D</span>
+                <h3 data-i18n="skills.buildTitle">Building &amp; Map Design</h3>
+              </div>
+            </div>
+
+            <p class="skill-intro" data-i18n="skills.buildDesc">
+              Des environnements lisibles, atmosphériques et optimisés pour offrir une identité visuelle marquante à ton jeu.
+            </p>
+
+            <ul class="skill-list">
+              <li data-i18n="skills.b1">Lobbies, arènes PvP, hubs multijoueurs &amp; maps open-world</li>
+              <li data-i18n="skills.b2">Directions variées : Cyberpunk, Fantasy, Low-Poly, Semi-Réaliste</li>
+              <li data-i18n="skills.b3">Mise en lumière avancée (Future Lighting, Atmosphere, PBR)</li>
+              <li data-i18n="skills.b4">Level Design orienté gameplay (lignes de vue, flow, collisions)</li>
+              <li data-i18n="skills.b5">Optimisation stricte (StreamingEnabled, LOD, réduction de parts)</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Tools Marquee / Pills -->
+        <div class="tools-strip reveal">
+          <span class="tools-label mono" data-i18n="skills.stack">STACK &amp; OUTILS :</span>
+          <div class="tools-list">
+            <span class="tool-pill">Roblox Studio</span>
+            <span class="tool-pill">Luau --!strict</span>
+            <span class="tool-pill">Rojo</span>
+            <span class="tool-pill">ProfileService</span>
+            <span class="tool-pill">Future Lighting</span>
+            <span class="tool-pill">TweenService</span>
+            <span class="tool-pill">StreamingEnabled</span>
+            <span class="tool-pill">CollectionService</span>
+            <span class="tool-pill">Git / GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SHOWCASE -->
+    <section class="section" id="projets">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-kicker mono" data-i18n="projects.kicker">// RÉALISATIONS</span>
+            <h2 class="section-title" data-i18n="projects.title">Projets &amp; Showcases</h2>
+            <p class="section-subtitle" data-i18n="projects.subtitle">
+              Sélection de maps et de systèmes Roblox. Clique sur une carte pour consulter les détails techniques.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filtrer les projets">
+            <button class="filter-btn active" type="button" data-filter="all" data-i18n="projects.filterAll">Tous</button>
+            <button class="filter-btn" type="button" data-filter="scripting" data-i18n="projects.filterScript">Scripting Luau</button>
+            <button class="filter-btn" type="button" data-filter="building" data-i18n="projects.filterBuild">Building / Maps</button>
+            <button class="filter-btn" type="button" data-filter="full" data-i18n="projects.filterFull">Build + Script</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Populated dynamically from data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- LUAU CODE LAB -->
+    <section class="section" id="luau-lab">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker mono" data-i18n="lab.kicker">// QUALITÉ DU CODE</span>
+          <h2 class="section-title" data-i18n="lab.title">Luau Code Lab</h2>
+          <p class="section-subtitle" data-i18n="lab.subtitle">
+            Un aperçu concret de ma façon de structurer mes scripts Roblox : lisibles, typés et prêts pour la production.
+          </p>
+        </div>
+
+        <div class="ide-shell reveal">
+          <div class="ide-topbar">
+            <div class="ide-tabs" id="luau-tabs" role="tablist">
+              <!-- Populated from data.js -->
+            </div>
+            <div class="ide-actions">
+              <span class="ide-tag mono" id="luau-tag">Server • --!strict</span>
+              <button class="btn-copy-code" id="copy-code-btn" type="button">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span data-i18n="lab.copy">Copier</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ide-desc-bar" id="luau-desc"></div>
+
+          <div class="ide-code-wrap">
+            <div class="ide-lines mono" id="luau-lines" aria-hidden="true"></div>
+            <pre class="ide-code mono"><code id="luau-code"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING & COMMISSIONS -->
+    <section class="section" id="tarifs">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-kicker mono" data-i18n="pricing.kicker">// COMMISSIONS</span>
+            <h2 class="section-title" data-i18n="pricing.title">Tarifs &amp; Formules</h2>
+            <p class="section-subtitle" data-i18n="pricing.subtitle">
+              Tarifs indicatifs ajustés selon la complexité de ton projet. Devis gratuit et rapide sur Discord.
+            </p>
+          </div>
+
+          <div class="currency-switch" role="group" aria-label="Devise">
+            <button class="currency-btn active" type="button" data-currency="robux">Robux (R$)</button>
+            <button class="currency-btn" type="button" data-currency="eur">Euros (€)</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid" id="pricing-grid">
+          <!-- Populated from data.js -->
+        </div>
+
+        <!-- Workflow & Terms -->
+        <div class="process-grid reveal">
+          <div class="process-step">
+            <span class="step-num mono">01</span>
+            <h4 data-i18n="process.p1Title">Discussion &amp; Brief</h4>
+            <p data-i18n="process.p1Desc">Tu m'expliques ton idée sur Discord (<code>nyra.92</code>) avec références, taille de map ou systèmes voulus.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num mono">02</span>
+            <h4 data-i18n="process.p2Title">Devis &amp; Acompte</h4>
+            <p data-i18n="process.p2Desc">On valide ensemble le prix, les délais et un acompte de démarrage (30% à 50% selon le projet).</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num mono">03</span>
+            <h4 data-i18n="process.p3Title">Previews en continu</h4>
+            <p data-i18n="process.p3Desc">Je t'envoie régulièrement des captures, vidéos ou liens de test privé pour ajuster les détails.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num mono">04</span>
+            <h4 data-i18n="process.p4Title">Livraison &amp; Suivi</h4>
+            <p data-i18n="process.p4Desc">Paiement final puis livraison propre (<code>.rbxl</code> / <code>.rbxm</code>) avec support post-livraison inclus.</p>
+          </div>
+        </div>
+
+        <div class="tos-banner reveal">
+          <div class="tos-item">
+            <span class="tos-dot cyan"></span>
+            <span data-i18n="tos.t1"><strong>Paiements acceptés :</strong> Robux (Group Funds ou Gamepass +30% taxe Roblox) &amp; PayPal.</span>
+          </div>
+          <div class="tos-item">
+            <span class="tos-dot violet"></span>
+            <span data-i18n="tos.t2"><strong>Confidentialité :</strong> Aucun asset ni script n'est revendu à d'autres clients après livraison.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & DISCORD BRIEF BUILDER -->
+    <section class="section section-contact" id="contact">
+      <div class="container">
+        <div class="contact-layout">
+          <!-- Left Direct Contact Card -->
+          <div class="contact-info reveal">
+            <span class="section-kicker mono" data-i18n="contact.kicker">// ME CONTACTER</span>
+            <h2 class="section-title" data-i18n="contact.title">Lançons ton projet Roblox</h2>
+            <p class="section-subtitle" data-i18n="contact.subtitle">
+              Tu as besoin d'une map qui en jette ou d'un système Luau solide ? Ajoute-moi sur Discord ou utilise le générateur de brief ci-contre pour me contacter directement.
+            </p>
+
+            <div class="contact-cards">
+              <div class="direct-card discord-card">
+                <div class="direct-card-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+                  </svg>
+                </div>
+                <div class="direct-card-body">
+                  <span class="direct-label">Discord (Contact principal)</span>
+                  <strong class="direct-value mono">nyra.92</strong>
+                </div>
+                <button class="btn btn-sm btn-primary" type="button" data-copy-discord data-i18n="contact.copy">Copier</button>
+              </div>
+
+              <a href="https://www.roblox.com/search/users?keyword=le_r951g" target="_blank" rel="noopener noreferrer" class="direct-card roblox-card">
+                <div class="direct-card-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M5.164 0L.16 18.928 18.836 24 23.84 5.072 5.164 0zm9.086 14.374l-4.5-1.186 1.186-4.5 4.5 1.186-1.186 4.5z"/>
+                  </svg>
+                </div>
+                <div class="direct-card-body">
+                  <span class="direct-label">Profil Roblox</span>
+                  <strong class="direct-value mono">@le_r951g</strong>
+                </div>
+                <span class="direct-arrow">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive Brief Builder -->
+          <div class="brief-builder reveal">
+            <div class="brief-header">
+              <h3 data-i18n="brief.title">Générateur de Brief Discord</h3>
+              <p data-i18n="brief.subtitle">Remplis ces champs pour générer un message prêt à envoyer à <strong>nyra.92</strong>.</p>
+            </div>
+
+            <form id="brief-form" class="brief-form">
+              <div class="form-row">
+                <label class="field">
+                  <span data-i18n="brief.typeLabel">Type de mission</span>
+                  <select id="brief-type">
+                    <option value="Scripting Luau">Scripting Luau</option>
+                    <option value="Building / Map Design">Building / Map Design</option>
+                    <option value="Pack Complet (Build + Script)">Pack Complet (Build + Script)</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span data-i18n="brief.budgetLabel">Budget estimé</span>
+                  <input type="text" id="brief-budget" placeholder="Ex: 5 000 R$ ou 40€" />
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label class="field">
+                  <span data-i18n="brief.deadlineLabel">Délai souhaité</span>
+                  <input type="text" id="brief-deadline" placeholder="Ex: 1 semaine / Flexible" />
+                </label>
+
+                <label class="field">
+                  <span data-i18n="brief.userLabel">Ton pseudo Roblox / Discord</span>
+                  <input type="text" id="brief-user" placeholder="Ex: MonPseudo" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span data-i18n="brief.detailsLabel">Détails du projet</span>
+                <textarea id="brief-details" rows="3" placeholder="Décris ton jeu, le style de map ou les mécaniques Luau souhaitées..."></textarea>
+              </label>
+
+              <div class="brief-preview-box">
+                <div class="brief-preview-label mono" data-i18n="brief.preview">APERÇU DU MESSAGE DISCORD</div>
+                <pre id="brief-preview" class="mono"></pre>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span data-i18n="brief.copyBtn">Copier le brief pour Discord (nyra.92)</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-name">NYRA</span>
+        <span class="footer-sep">•</span>
+        <span class="mono">Roblox: @le_r951g</span>
+        <span class="footer-sep">•</span>
+        <span class="mono">Discord: nyra.92</span>
+      </div>
+      <div class="footer-right">
+        <span data-i18n="footer.copy">© 2026 Nyra — Portfolio Développeur Roblox.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Fermer">&times;</button>
+      <div class="modal-media">
+        <img id="modal-img" src="" alt="" />
+        <span class="modal-badge mono" id="modal-badge"></span>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta-top">
+          <h3 id="modal-title"></h3>
+          <span class="modal-year mono" id="modal-year"></span>
+        </div>
+        <p class="modal-desc" id="modal-desc"></p>
+
+        <div class="modal-metrics" id="modal-metrics"></div>
+
+        <div class="modal-highlights-wrap">
+          <h4 data-i18n="modal.highlights">Points techniques clés</h4>
+          <ul class="modal-highlights" id="modal-highlights"></ul>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-roles" id="modal-roles"></div>
+          <button class="btn btn-primary" type="button" id="modal-request-btn" data-i18n="modal.cta">
+            Commander un projet similaire
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
